@@ -1490,6 +1490,31 @@ body.noanim .nwFeat::after,body.noanim .nwFeat .k::before,body.noanim .view.on h
 .stories+.hud{margin-top:8px!important}
 #v-news .secBanner{display:none}
 #v-news .nwAllH{margin-top:26px}
+.pnCard{margin:4px 0 16px;padding:16px;border:1px solid rgba(46,230,214,.35);background:linear-gradient(160deg,rgba(46,230,214,.08),rgba(18,6,31,.6) 55%)}
+.pnHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pnHead small{display:block;font:700 11px/1 "Barlow Condensed",sans-serif;letter-spacing:2px;color:var(--aqua,#2ee6d6)}
+.pnHead b{font:400 24px/1.1 Anton,sans-serif;letter-spacing:1px}
+.pnHead .sp{flex:1}
+.pnTabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.pnTabs button{flex:1 1 140px;text-align:left;padding:9px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:inherit;font:inherit;cursor:pointer}
+.pnTabs button.on{border-color:var(--aqua,#2ee6d6);background:rgba(46,230,214,.13);box-shadow:0 0 18px -8px var(--aqua,#2ee6d6)}
+.pnTabs button b{display:block;font:700 15px/1.15 "Barlow Condensed",sans-serif;letter-spacing:.5px}
+.pnTabs button span{font-size:11.5px;opacity:.75}
+.pnMeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:6px;margin-bottom:10px}
+.pnMeta div{padding:8px 9px;border-radius:9px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.07)}
+.pnMeta small{display:block;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;opacity:.6}
+.pnMeta b{font:700 15px/1.2 "Barlow Condensed",sans-serif}
+.pnTip{padding:9px 11px;border-radius:9px;background:rgba(255,200,60,.1);border:1px solid rgba(255,200,60,.35);font-size:13px;margin-bottom:10px}
+.pnSec{border-top:1px solid rgba(255,255,255,.08)}
+.pnSec summary{display:flex;align-items:center;gap:8px;padding:10px 2px;cursor:pointer;list-style:none;font-weight:600}
+.pnSec summary::-webkit-details-marker{display:none}
+.pnSec summary::after{content:"+";margin-left:auto;font-size:18px;opacity:.6}
+.pnSec[open] summary::after{content:"–"}
+.pnSec summary i{font-style:normal;min-width:28px;text-align:center;padding:2px 6px;border-radius:20px;background:rgba(46,230,214,.16);color:var(--aqua,#2ee6d6);font:700 12px/1.3 "Barlow Condensed",sans-serif}
+.pnSec ul{margin:0 0 10px;padding-left:20px;font-size:13.5px}
+.pnSec li{margin:3px 0}
+.pnFoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:11.5px}
+.pnFoot a{color:var(--aqua,#2ee6d6)}
 .nwBreak{display:flex;align-items:stretch;margin:0 0 12px;border-radius:12px;overflow:hidden;background:#12061f;border:1px solid rgba(255,59,92,.45);box-shadow:0 0 24px -10px #ff3b5c}
 .nwBreak .lbl{flex:none;display:flex;align-items:center;gap:7px;padding:0 12px;background:linear-gradient(90deg,#ff1f4b,#ff3b8a);font:700 12.5px/1 "Barlow Condensed",sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#fff}
 .nwBreak .lbl::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:blinkB 1s steps(2) infinite}
@@ -2087,6 +2112,7 @@ body.noanim .psoft,body.noanim .phalo,body.noanim .phaze ellipse{animation:none!
     <p class="lead" data-i="l_news"></p>
     <div class="nwHead"><span class="nwLive"><i></i>Newsroom</span><span class="upd" id="nwUpd"></span><span class="sp"></span><button class="ib" id="nwAllRead"></button></div>
     <div class="nwTop" id="nwTop"></div>
+    <div class="card pnCard" id="pnCard"></div>
     <div class="homeHd nwAllH"><span data-nwh="1"></span></div>
     <div class="nwBar"><div class="chips" id="nwCats"></div><input id="nwQ" type="search"></div>
     <div class="nwList" id="nwList"></div>
@@ -2251,7 +2277,7 @@ body.noanim .psoft,body.noanim .phalo,body.noanim .phaze ellipse{animation:none!
 
   <footer>
     <div data-i="footer"></div>
-    <div class="dim" style="margin-top:8px">App-Version 30.11. 15:16</div>
+    <div class="dim" style="margin-top:8px">App-Version 30.11. 15:49</div>
     <div class="sig"><span>🌴</span><span data-i="madeBy"></span><b>Flovo</b></div>
   </footer>
 </main>
@@ -3429,7 +3455,38 @@ function renderOnline(){const b=$('#onCard');if(!b)return;
  <div class="onTl"><div class="on1 done"><i></i><span>${T(L('19.11.26 · Story-Start','Nov 19 ’26 · story launch'))}</span></div><div class="on1"><i></i><span>${T(L('Ankündigung?','Announcement?'))}</span></div><div class="on1"><i></i><span>${T(L('2027? · Online-Start','2027? · online launch'))}</span></div></div>
  <div class="onRows">${ONLINE.rows.map(r=>`<a class="onRow" href="${r[3]}" target="_blank" rel="noopener"><div class="row" style="gap:6px;flex-wrap:wrap"><b>${T(r[1])}</b>${badge(r[0])}</div><div class="dim" style="font-size:13px;margin-top:3px">${T(r[2])}</div></a>`).join('')}</div>
  <div class="dim" style="font-size:11.5px;margin-top:8px">${T(L('Stand','As of'))}: ${nwDate(ONLINE.upd)} · ${T(L('Wird aktualisiert, sobald Rockstar etwas ankündigt.','Updated as soon as Rockstar announces anything.'))}</div>`}
+const PATCHES=[
+ {id:'tu3',date:'2026-11-30',name:'Title Update 930.087.001',ps:'1.003.000',xb:'1.0.3.0',size:'1,18 GB / 2,34 GB',n:117,
+  url:'https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s',
+  tip:L('Nach der Installation das Spiel komplett schließen und neu starten – erst dann ist der doppelte „Catering Truck“ behoben.','After installing, fully close and relaunch the game – only then is the duplicated “Catering Truck” fixed.'),
+  secs:[
+   [L('Wichtigste Fixes','Headline fixes'),21,[L('Viele Fortschritts-Blocker in allen Kapiteln behoben','Many progression blockers fixed across all chapters'),L('Story-Missionen, die nicht erschienen, und hängende Nebenmissionen','Story missions not appearing and stuck optional missions'),L('Kapitel 3: kein Charakterwechsel nach „Missing Tourists“','Chapter 3: no character switch after “Missing Tourists”'),L('Blip für „It’s a Date“ verschwand von der Karte','“It’s a Date” blip vanished from the map'),L('Abstürze, schwarze Bildschirme, fehlender oder versetzter Ton','Crashes, black screens, missing or out-of-sync audio'),L('Wetter hing fest oder wechselte zu schnell; Uhr blieb in Kapitel 2 stehen','Weather stuck or changing too fast; clock frozen in Chapter 2'),L('Falsche Autosave-Warnungen, GPS-Fehler','False autosave warnings, GPS errors'),L('BuckMe-Zinsen, fehlende Ultimate-Edition-Inhalte in Läden','BuckMe interest, missing Ultimate Edition items in stores'),L('Xbox Series X|S: falsche Bildrate nach dem Fortsetzen','Xbox Series X|S: wrong frame rate after resuming')]],
+   [L('Spieler-Verhalten','Player behavior'),21,[L('Warpen, Hängenbleiben in Läden und Aufzügen','Warping, getting stuck in stores and elevators'),L('Seltsame Animationen, Waffen und Items sichtbar oder clippend','Odd animations, weapons and items visible or clipping'),L('Werfen und Nahkampf','Throwing and melee combat'),L('Handy und Kamera, u. a. hängende Ego-Ansicht nach dem Handy','Phone and camera, incl. first-person view stuck after using the phone')]],
+   [L('Partner-Verhalten','Partner behavior'),7,[L('Waffenübergabe und Wechsel-Animationen','Weapon handoffs and swap animations'),L('Erzwungene oder blockierte Wechsel, Tod beim Wechseln','Forced or blocked swaps, death on swap'),L('Ungewollte Aktionen des Partners','Unintended partner actions')]],
+   [L('Passanten & NPCs','Ambient population & NPCs'),19,[L('NPCs frieren ein oder spawnen direkt vor dir','NPCs freezing or spawning right in front of you'),L('Falsche Reaktionen, falsch tot oder lebendig','Wrong reactions, wrongly dead or alive'),L('Wegfindung von Passanten, Gegnern und Missions-NPCs','Pathing for pedestrians, enemies and mission NPCs'),L('Gegner-KI, Tiere und Fische','Enemy AI, animals and fish')]],
+   [L('Polizei & Fahndung','Police & wanted system'),4,[L('Falsches Polizeiverhalten','Incorrect police behavior'),L('Fahndungslevel steigt, sinkt oder greift falsch – auch ohne Zeugen','Wanted level rising, dropping or applied wrongly – even without witnesses'),L('Alarm und Überwachungskameras','Alarms and CCTV')]],
+   [L('Läden & Kleidung','Stores & clothing'),7,[L('Fehlende Verkäufer, Läden nach Überfall zu lange zu','Missing clerks, stores closed too long after robberies'),L('Pay ’n’ Spray nicht verfügbar','Pay ’n’ Spray unavailable'),L('Kaufprobleme, falsche Preise','Purchase issues, wrong prices'),L('Kleidung verschwand aus dem Kleiderschrank','Clothes vanishing from the wardrobe')]],
+   [L('Gameplay','Gameplay'),6,[L('Stunt Jumps wurden nicht gezählt','Stunt jumps not tracked'),L('Fehler im Fortschrittsmenü','Progress menu errors'),L('Schießstand, Pool, Minigolf, Angeln','Shooting range, pool, mini golf, fishing'),L('JoySystem-Spiele, Sauerstoff beim Tauchen','JoySystem games, scuba oxygen')]],
+   [L('Grafik','Graphics & visuals'),17,[L('Texturen, Spiegelungen, Verdeckung, Kantenglättung','Textures, reflections, occlusion, anti-aliasing'),L('Schatten, Grafikfehler, Pop-in von Details, Gras und Wasser','Shadows, corruption, LOD, grass and water pop-in'),L('Fokus-Modus und Zielen','Focus Mode and aiming visuals')]],
+   [L('Fahrzeuge','Vehicles'),9,[L('Fahrzeuge tauchen plötzlich auf, clippen oder fallen durch den Boden','Vehicles popping in, clipping or falling through the ground'),L('Falsches Gewicht, Stoßstangen fallen zu leicht ab','Wrong weight, bumpers detaching too easily'),L('Anhänger, Tempo des Verkehrs, MGs, Flugzeuge nach Absturz','Trailers, traffic speeds, mounted guns, planes after crashes')]],
+   [L('Menü & Anzeige','UI & display'),6,[L('Fehlende Eingabe-Hinweise nach dem Wechsel','Missing prompts after swapping'),L('Fehlende Missions-Blips','Missing mission blips'),L('Handy-Apps als „nicht verfügbar“, Fotogalerie als „voll“','Phone apps shown unavailable, photo gallery shown full')]]
+  ]},
+ {id:'tu2',date:'2026-11-23',name:'Grand Theft Auto VI Launch Updates',ps:'01.002.002',xb:'1.0.2.2',size:'0,6 GB / 1,6 GB',n:7,
+  url:'https://support.rockstargames.com/',
+  secs:[[L('Alle Fixes','All fixes'),7,[L('Mehrere Absturzursachen','Several crash causes'),L('Wetter änderte sich lange nicht','Weather not changing for long periods'),L('Autosave funktionierte nicht richtig','Autosave not working properly'),L('Anrufe (auch Story/Missionen) kamen nicht','Phone calls (incl. story/missions) not triggering'),L('Fahndungslevel ließ sich nicht abschütteln','Wanted level could not be lost'),L('Kreuzheben-Stange im Gym','Deadlift bar in the gym'),L('Partner gaben keine Taschen für den Hehler','Partners not handing over bags for fences')]]]}
+];
+let PNSEL='tu3';
+function renderPatch(){const b=$('#pnCard');if(!b)return;const p=PATCHES.find(x=>x.id===PNSEL)||PATCHES[0];const de=LANG==='de';
+ b.innerHTML=`<div class="pnHead"><div><small>ROCKSTAR SUPPORT</small><b>${T(L('Offizielle Patchnotes','Official patch notes'))}</b></div><span class="sp"></span>${badge('off')}</div>
+ <div class="pnTabs">${PATCHES.map(x=>`<button data-pn="${x.id}" class="${x.id===p.id?'on':''}"><b>${x.ps} · ${nwDate(x.date)}</b><span>${x.n} ${T(L('Fixes','fixes'))}</span></button>`).join('')}</div>
+ <div class="pnMeta"><div><small>${T(L('Datum','Date'))}</small><b>${nwDate(p.date)}</b></div><div><small>PS5</small><b>${p.ps}</b></div><div><small>Xbox</small><b>${p.xb}</b></div><div><small>${T(L('Größe PS5 / Xbox','Size PS5 / Xbox'))}</small><b>${de?p.size:p.size.replace(/,/g,'.')}</b></div></div>
+ ${p.tip?`<div class="pnTip">⚠️ ${T(p.tip)}</div>`:''}
+ ${p.secs.map((s,i)=>`<details class="pnSec"${p.secs.length===1||i===0?' open':''}><summary><i>${s[1]}</i>${T(s[0])}</summary><ul>${s[2].map(x=>`<li>${T(x)}</li>`).join('')}</ul></details>`).join('')}
+ <div class="pnFoot"><a href="${p.url}" target="_blank" rel="noopener">${T(L('Original bei Rockstar Support','Original on Rockstar Support'))} ↗</a><span class="dim">${T(L('Kurzfassung in eigenen Worten; Größen laut Konsole. Die Updates vom 13.11. und 16.11. kamen ohne Notes.','Summary in our own words; sizes per console. The Nov 13 and Nov 16 updates shipped without notes.'))}</span></div>`;
+ b.querySelectorAll('[data-pn]').forEach(x=>x.onclick=()=>{PNSEL=x.dataset.pn;renderPatch()});
+}
 function renderNews(){try{renderOnline()}catch(e){console.warn(e)}
+ try{renderPatch()}catch(e){console.warn(e)}
  $('#nwUpd').textContent=T(L('Stand: ','Updated: '))+new Date(NWUPD).toLocaleString(LANG==='de'?'de-DE':'en-GB',{timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+(LANG==='de'?' Uhr':'');
  $('#nwAllRead').textContent='✓ '+T(UI.allRead);
  const off=NEWSC.filter(n=>NWSRC[n[2]][2]==='off');const feat=NEWSC.find(n=>n[0]===NWTOP)||off[0];const side=NEWSC.filter(n=>n!==feat).slice(0,3);
