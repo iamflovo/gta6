@@ -1815,6 +1815,10 @@ body.noanim .mcoastG{display:none}
 .mapbox .mclist li a{color:var(--pink);font-weight:700;font-size:12px;display:inline-flex;gap:4px;align-items:center;width:max-content}
 .mapbox .ml.mlc{z-index:4}
 
+
+/* fix75: Wyman-Wracks */
+.mapbox .ml.mlb-wyman{z-index:6}
+
 /* fix67 radio facts */
 .radFacts{margin:12px 0}
 .rfTop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
@@ -2423,7 +2427,7 @@ body.noanim .mcoastG{display:none}
 
   <footer>
     <div data-i="footer"></div>
-    <div class="dim" style="margin-top:8px">App-Version 11.12. 13:10</div>
+    <div class="dim" style="margin-top:8px">App-Version 11.12. 13:44</div>
     <div class="sig"><span>🌴</span><span data-i="madeBy"></span><b>Flovo</b></div>
   </footer>
 </main>
@@ -3962,14 +3966,21 @@ const BLIPS=[["cars", "DriveShaft Gauntlet", "Grayson", 164.6, 96.2, "Dom-Torett
 ["cars", "LCC Midnight Sun Avarus", "Hamlet", 238.0, 362.9, "Chopper-Einzelstück in einer Garage in Hamlet.", "One-off chopper in a garage in Hamlet.", "rep", "sv075"],
 ["cars", "Love Buggy Outlaw", "Port Gellhorn", 137.9, 187.2, "Mer-Can Outlaw in einer Garage in Port Gellhorn.", "Mer-Can Outlaw in a garage in Port Gellhorn.", "rep", "sv110"],
 ["cars", "Glitterbomb APOC", "Belville", 270.3, 206.7, "Glitzer-Übermacht APOC bei einem Haus in Belville.", "Sparkly Übermacht APOC at a house in Belville.", "rep", "sv202"],
-["wyman", "Wrack ’67 Transgressor #1", "Port Gellhorn", 131.1, 180.4, "Wohnwagenpark nördlich von Sarena’s Bargain Store – mit WAiNK scannen. Ungefähre Lage.", "Trailer park north of Sarena’s Bargain Store – scan with WAiNK. Approximate spot.", "ue"],
-["wyman", "Wrack ’67 Transgressor #2", "Port Gellhorn", 137.0, 184.7, "Gegenüber dem Kolt-&-Associates-Stash-House – mit WAiNK scannen. Ungefähre Lage.", "Opposite the Kolt & Associates stash house – scan with WAiNK. Approximate spot.", "ue"],
-["wyman", "Wrack ’67 Transgressor #3", "Port Gellhorn", 132.8, 188.0, "Hinter Dirt Merchants – mit WAiNK scannen. Ungefähre Lage.", "Behind Dirt Merchants – scan with WAiNK. Approximate spot.", "ue"],
-["wyman", "Wrack ’70 Riata #1", "Key Lento", 238.0, 434.3, "Nördlich vom Key-Lento-Minimarkt – mit WAiNK scannen.", "North of the Key Lento mini-mart – scan with WAiNK.", "ue"],
-["wyman", "Wrack ’70 Riata #2", "Southwind", 142.1, 456.3, "Ende der Cangrejo Street, im Carport unter einem Haus (nahe Mile Zero Air Station).", "End of Cangrejo Street, in a carport under a house (near Mile Zero Air Station).", "ue"],
-["wyman", "Wrack ’70 Riata #3", "Grassrivers", 194.7, 346.0, "Hinter der verfallenen Tankstelle bei Grassrivers. Ungefähre Lage.", "Behind the ruined gas station near Grassrivers. Approximate spot.", "ue"],
-["wyman", "Wrack ’64 Mamba GT", "Ambrosia", 235.5, 185.5, "Garage bei der Xero-Tankstelle zwischen US-35 und Lakewood Way.", "Garage by the Xero station between US-35 and Lakewood Way.", "ue"],
-["wyman", "Wrack ’64 Mamba GT", "Bonanza", 205.3, 69.6, "In den Trümmern einer Brücke bei Bonanza.", "In the wreckage of a bridge near Bonanza.", "ue"],
+["wyman", "① Wrack Transgressor 1/3", "Port Gellhorn", 131.1, 180.4, "Wohnwagenpark an der Tanglewood Ln / US-9, hinter McCarthy’s Fresh Fruit & Veg, auf einer gepflasterten Fläche bei den Schweinen. Mit WAiNK scannen.", "Trailer park off Tanglewood Ln / US-9, behind McCarthy’s Fresh Fruit & Veg, on a paved patch near the pigs. Scan with WAiNK.", "ue"],
+["wyman", "① Wrack Transgressor 2/3", "Port Gellhorn", 137.0, 184.7, "Gellhorn Ave: hinter dem blauen Haus mit der Metall-Sonnenblume, in der hinteren Garage bzw. im offenen Schuppen – gegenüber dem Kolt-&-Associates-Stash-House. Mit WAiNK scannen.", "Gellhorn Ave: behind the blue house with the metal sunflower, in the back garage or open shed – opposite the Kolt & Associates stash house. Scan with WAiNK.", "ue"],
+["wyman", "① Wrack Transgressor 3/3", "Port Gellhorn", 132.8, 190.5, "Südspitze von Port Gellhorn, hinter Dirt Merchants: dem Weg zu einem kleinen Wohnwagenplatz folgen, Wrack hinter einer Holzhütte. Mit WAiNK scannen.", "Southern tip of Port Gellhorn, behind Dirt Merchants: follow the track to a small trailer area, wreck behind a wooden hut. Scan with WAiNK.", "ue"],
+["wyman", "② Wrack Riata 1/3", "Key Lento", 238.0, 434.3, "Sunset Dr: unter einem Haus beim Weihnachtshaus, gegenüber dem Polizei-Abschlepphof. Mit WAiNK scannen.", "Sunset Dr: under a house near the Christmas House, across from the police impound. Scan with WAiNK.", "ue"],
+["wyman", "② Wrack Riata 2/3", "Southwind", 142.1, 456.3, "Ende der Cangrejo St, im Carport unter dem letzten Haus an der mittleren Straße, östlich der Mile Zero Air Station. Mit WAiNK scannen.", "End of Cangrejo St, in the carport under the last house on the middle road, east of Mile Zero Air Station. Scan with WAiNK.", "ue"],
+["wyman", "② Wrack Riata 3/3", "Shoeless Keys", 226.0, 415.0, "Old Fort Rd: hinter der verlassenen Tankstelle nördlich vom Grassrivers Cafe & Deli. Pin ungefähr. Mit WAiNK scannen.", "Old Fort Rd: behind the abandoned gas station north of Grassrivers Cafe & Deli. Pin approximate. Scan with WAiNK.", "ue"],
+["wyman", "③ Wrack Mamba GT 1/4", "Kelly County", 184.0, 222.0, "Garage eines einzelnen Bauernhauses nördlich vom Leonida State Prison, westlich von Emerald Springs. Pin ungefähr. Mit WAiNK scannen.", "Garage of a lone farmhouse north of Leonida State Prison, west of Emerald Springs. Pin approximate. Scan with WAiNK.", "ue"],
+["wyman", "③ Wrack Mamba GT 2/4", "Ambrosia", 235.5, 185.5, "Hinter einem grauen Garagentor in der Gasse hinter den Läden, südlich der Xero-Tankstelle. Mit WAiNK scannen.", "Behind a grey garage door in the alley behind the shops, south of Xero Gas. Scan with WAiNK.", "ue"],
+["wyman", "③ Wrack Mamba GT 3/4", "Frogswater", 224.0, 212.0, "Halb versunken in einem Teich neben der Frogswater-Dirtbahn, östlich vom Thrillbilly Mud Club. Pin ungefähr – Guides streiten über die Seite der Bahn. Mit WAiNK scannen.", "Half-submerged in a pond by the Frogswater dirt track, east of the Thrillbilly Mud Club. Pin approximate – guides disagree on which side. Scan with WAiNK.", "ue"],
+["wyman", "③ Wrack Mamba GT 4/4", "Moreau", 205.3, 69.6, "Im Wasser unter der kaputten Brücke (Stuntsprung) im Norden von Moreau, östlich von Bonanza. Mit WAiNK scannen.", "In the water under the broken-bridge stunt jump in northern Moreau, east of Bonanza. Scan with WAiNK.", "ue"],
+["wyman", "④ Wrack Kit Car 1/5", "Salton", 256.0, 281.0, "Willie’s Service Center an der SW 7th Ave, nordwestlich von Vice City Firearms. Seitentür einschlagen. Pin ungefähr. Mit WAiNK scannen.", "Willie’s Service Center on SW 7th Ave, northwest of Vice City Firearms. Smash the side door. Pin approximate. Scan with WAiNK.", "ue"],
+["wyman", "④ Wrack Kit Car 2/5", "Casanova Island", 330.5, 243.0, "Rialto Islands: hinter Tor oder Einfahrtstür eines Hauses neben einem leeren Grundstück an der Nordstraße. Pin ungefähr. Mit WAiNK scannen.", "Rialto Islands: behind the gate or driveway doors of a house next to an empty lot on the north road. Pin approximate. Scan with WAiNK.", "ue"],
+["wyman", "④ Wrack Kit Car 3/5", "Wild Hog Point", 118.0, 186.0, "Strand westlich von Port Gellhorn, in einem SCOOP-Container (gelb/orange). Schneidwerkzeug aus Kapitel 3 („Meet the Heders“) nötig. Pin ungefähr. Mit WAiNK scannen.", "Beach west of Port Gellhorn, inside a SCOOP container (yellow/orange). Needs the cutting tool from Chapter 3 (“Meet the Heders”). Pin approximate. Scan with WAiNK.", "ue"],
+["wyman", "④ Wrack Kit Car 4/5", "Watson Bay", 182.5, 376.5, "Hinter Donnie’s Auto Repair, direkt neben dem Pay ’n’ Spray. Mit WAiNK scannen.", "Behind Donnie’s Auto Repair, right next to the Pay ’n’ Spray. Scan with WAiNK.", "ue"],
+["wyman", "④ Wrack Kit Car 5/5", "Capri", 116.0, 270.0, "Nordwest-Capri: in der Garage einer Villa gegenüber einer Baustelle. Pin ungefähr. Mit WAiNK scannen.", "Northwestern Capri: in a mansion garage opposite a construction site. Pin approximate. Scan with WAiNK.", "ue"],
 ["act", "King Gator Adventure Golf", "Buckskin Swamp", 206.6, 243.2, "Minigolf (1 von 3) – 2 von 3 Plätzen zählen für 100 %.", "Mini golf (1 of 3) – 2 of 3 courses count for 100%.", "rep"],
 ["act", "Frontier Adventure Golf", "Waning Sands", 305.1, 174.0, "Western-Minigolf im Süden von Waning Sands.", "Wild West mini golf in south Waning Sands.", "rep"],
 ["act", "Dino Golf Challenge", "Frogswater", 188.8, 177.9, "Verlassener Dino-Minigolfplatz, 18 Löcher.", "Abandoned dino mini golf, 18 holes.", "rep"],
