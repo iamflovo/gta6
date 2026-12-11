@@ -2423,7 +2423,7 @@ body.noanim .mcoastG{display:none}
 
   <footer>
     <div data-i="footer"></div>
-    <div class="dim" style="margin-top:8px">App-Version 11.12. 11:25</div>
+    <div class="dim" style="margin-top:8px">App-Version 11.12. 13:10</div>
     <div class="sig"><span>🌴</span><span data-i="madeBy"></span><b>Flovo</b></div>
   </footer>
 </main>
@@ -4577,7 +4577,7 @@ function projLabels(s){if(!MG||!MG.els.length||!MG.w)mapGeom();if(!MG)return;con
 addEventListener('resize',()=>{MG=null;if($('#mapbox .plane'))applyView()});
 function updateRegionSel(){const box=$('#mapbox');box.querySelectorAll('.region').forEach(g=>g.classList.toggle('on',g.dataset.r===curRegion));box.querySelectorAll('.mlbl').forEach(g=>g.classList.toggle('on',g.dataset.r===curRegion))}
 let _vf=0,_cls='';
-function clampView(){const box=$('#mapbox');const w=box?box.clientWidth:360;VIEW.z=Math.max(1,Math.min(6,VIEW.z));VIEW.t=Math.max(0,Math.min(62,VIEW.t));const lim=w*(VIEW.z-1)*.55+40;VIEW.x=Math.max(-lim,Math.min(lim,VIEW.x));VIEW.y=Math.max(-lim*1.2,Math.min(lim*1.2,VIEW.y))}
+function clampView(){const box=$('#mapbox');const w=box?box.clientWidth:360;VIEW.z=Math.max(1,Math.min(8,VIEW.z));VIEW.t=Math.max(0,Math.min(62,VIEW.t));const lim=w*(VIEW.z-1)*.55+40;VIEW.x=Math.max(-lim,Math.min(lim,VIEW.x));VIEW.y=Math.max(-lim*1.2,Math.min(lim*1.2,VIEW.y))}
 function applyView(){
  clampView();const pl=$('#mapbox .plane');if(!pl)return;
  const s=VIEW.z*(VIEW.t>5?.96:1);
@@ -4595,7 +4595,7 @@ let _anim=0;
 function animView(to,ms=520){cancelAnimationFrame(_anim);if(SET.noanim){Object.assign(VIEW,to);applyView();saveView();return}const from=Object.assign({},VIEW);if(to.r!=null){let d=((to.r-from.r)%360+540)%360-180;to=Object.assign({},to,{r:from.r+d})}const t0=performance.now();const ease=x=>1-Math.pow(1-x,3);
  moving(true);const st=now=>{const k=Math.min(1,(now-t0)/ms),e=ease(k);for(const p in to)VIEW[p]=from[p]+(to[p]-from[p])*e;applyView();if(k<1)_anim=requestAnimationFrame(st);else saveView()};_anim=requestAnimationFrame(st)}
 function planeCenter(){const box=$('#mapbox'),pl=box.querySelector('.plane'),st=box.querySelector('.stage');return {x:st.offsetLeft+pl.offsetLeft+pl.offsetWidth/2,y:st.offsetTop+pl.offsetTop+pl.offsetHeight/2}}
-function zoomAt(z,pt,anim){const c=planeCenter();const box=$('#mapbox');const P=pt||{x:box.clientWidth/2,y:box.clientHeight/2};const nz=Math.max(1,Math.min(6,z)),k=nz/VIEW.z;
+function zoomAt(z,pt,anim){const c=planeCenter();const box=$('#mapbox');const P=pt||{x:box.clientWidth/2,y:box.clientHeight/2};const nz=Math.max(1,Math.min(8,z)),k=nz/VIEW.z;
  const tx=P.x-c.x-k*(P.x-c.x-VIEW.x),ty=P.y-c.y-k*(P.y-c.y-VIEW.y);const to=nz<=1.001?{z:1,x:0,y:0}:{z:nz,x:tx,y:ty};if(anim)animView(to,380);else{Object.assign(VIEW,to);frame();saveView()}}
 function bindGestures(){
  const box=$('#mapbox');if(box._g)return;box._g=1;
