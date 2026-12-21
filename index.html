@@ -1859,6 +1859,7 @@ body.noanim .mcoastG{display:none}
 .psnH{font-family:"Barlow Condensed",sans-serif;font-size:16px;font-weight:700;margin-bottom:6px}
 .psnL{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.psnL a,.psnE{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--cyan);color:var(--cyan);text-decoration:none;background:none}.psnE{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.75);margin-left:auto}
 .psnF{display:flex;gap:8px}.psnF .fld{flex:1;min-width:0}.psnN{font-size:11.5px;margin-top:6px}
+#updBan{position:fixed;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top));z-index:9500;font:inherit;font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;border:1px solid var(--cyan);background:#140a24;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.6)}
 /* fix67 radio facts */
 .radFacts{margin:12px 0}
 .rfTop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
@@ -6165,7 +6166,7 @@ setInterval(renderCD,1000);
 (function(){if(!('serviceWorker' in navigator)||!/github\.io$|localhost/.test(location.hostname))return;
 var had=!!navigator.serviceWorker.controller;
 navigator.serviceWorker.register('sw.js').then(function(r){r.update();setInterval(function(){r.update()},30*60*1000);document.addEventListener('visibilitychange',function(){if(!document.hidden)r.update()})}).catch(function(){});
-var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!had||reloaded)return;reloaded=true;try{sessionStorage.setItem('leo_upd','1')}catch(e){}location.reload()});
+var reloaded=false;var t0=Date.now();navigator.serviceWorker.addEventListener('controllerchange',function(){if(!had||reloaded)return;var go=function(){if(reloaded)return;reloaded=true;try{sessionStorage.setItem('leo_upd','1')}catch(e){}location.reload()};if(Date.now()-t0<6000||document.hidden){go();return}document.addEventListener('visibilitychange',function(){if(document.hidden)go()});if(!document.getElementById('updBan')){var b=document.createElement('button');b.id='updBan';b.textContent='✨ '+(document.documentElement.lang==='en'?'Update ready – tap to reload':'Update bereit – tippen zum Neuladen');b.onclick=go;document.body.appendChild(b)}});
 try{if(sessionStorage.getItem('leo_upd')){sessionStorage.removeItem('leo_upd');setTimeout(function(){var t=document.getElementById('toast');if(t){t.innerHTML=(document.documentElement.lang==='en'?'✨ New version loaded':'✨ Neue Version geladen');t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2500)}},2200)}}catch(e){}
 })();
 </script>
