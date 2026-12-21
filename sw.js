@@ -1,5 +1,5 @@
 // Leonida Pro Guide – Version 21.12. 10:02
-const CACHE='leonida-20261221100204';
+const CACHE='leonida-20261221100238';
 const ASSETS=['./','index.html','manifest.json','three.min.js','icon-192-v3.png','icon-512-v3.png','apple-touch-icon-v3.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(ASSETS.map(u=>fetch(new Request(u,{cache:'reload'})).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return c.put(u==='./'?'index.html':u,r)})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!=='leo-map').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
