@@ -379,8 +379,8 @@ img{color:transparent}
 .freq{font-family:"JetBrains Mono";font-size:42px;color:var(--teal);text-shadow:0 0 14px var(--teal);text-align:center;margin:12px 0 0}
 .stname{font-family:Anton;font-size:34px;text-align:center;letter-spacing:1px;line-height:1}
 .eq{display:flex;gap:3px;justify-content:center;height:30px;align-items:flex-end;margin:10px 0}
-.eq i{width:6px;background:linear-gradient(0deg,var(--pink),var(--sun));border-radius:2px;animation:eq 1s infinite ease-in-out}
-@keyframes eq{0%,100%{height:20%}50%{height:100%}}
+.eq i{width:6px;height:100%;transform-origin:bottom;background:linear-gradient(0deg,var(--pink),var(--sun));border-radius:2px;animation:eq 1s infinite ease-in-out}
+@keyframes eq{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
 
 /* spoiler */
 .spoil{filter:blur(7px);cursor:pointer;transition:filter .3s;user-select:none}
@@ -1253,8 +1253,8 @@ details.chap[open]>summary::after{transform:rotate(180deg)}
 @keyframes kb{0%{background-position:0% 40%}100%{background-position:100% 55%}}
 @media(max-width:700px){.secBanner{background-size:cover!important}@keyframes kb{0%{transform:none}100%{transform:none}}}
 .view h2.sec{background:linear-gradient(90deg,#fff 0%,#fff 40%,var(--acc) 70%,var(--acc2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;position:relative}
-.view h2.sec::after{content:"";display:block;height:3px;width:64px;margin-top:6px;border-radius:2px;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 14px var(--acc);animation:uline 3.5s ease-in-out infinite alternate}
-@keyframes uline{to{width:120px}}
+.view h2.sec::after{content:"";display:block;height:3px;width:120px;margin-top:6px;border-radius:2px;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 14px var(--acc);transform-origin:left center;transform:scaleX(.534);animation:uline 3.5s ease-in-out infinite alternate}
+@keyframes uline{to{transform:scaleX(1)}}
 #aura{position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;background:radial-gradient(40vmax 40vmax at 15% 20%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),radial-gradient(45vmax 45vmax at 85% 80%,color-mix(in srgb,var(--acc2) 18%,transparent),transparent 70%);animation:auraDrift 22s ease-in-out infinite alternate;transition:background 1s}
 @keyframes auraDrift{to{transform:translate(4vmax,-3vmax) rotate(6deg)}}
 @media(prefers-reduced-motion:reduce){.secBanner,#aura,.view h2.sec::after{animation:none}}
@@ -1860,6 +1860,12 @@ body.noanim .mcoastG{display:none}
 .psnL{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.psnL a,.psnE{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--cyan);color:var(--cyan);text-decoration:none;background:none}.psnE{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.75);margin-left:auto}
 .psnF{display:flex;gap:8px}.psnF .fld{flex:1;min-width:0}.psnN{font-size:11.5px;margin-top:6px}
 #updBan{position:fixed;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top));z-index:9500;font:inherit;font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;border:1px solid var(--cyan);background:#140a24;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+/* fix80 iPhone: render only visible cards, lighter glass on touch devices */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overscroll-behavior-y:none}
+.view .card.item,.view .card.tile,.view .nwCard,.view figure.gi,.view .trRow,.view .mrow,#v-acts .card .card{content-visibility:auto;contain-intrinsic-size:auto 220px}
+.view .trRow,.view .mrow{contain-intrinsic-size:auto 64px}
+@media (pointer:coarse){.view .card,.view .chip,.view .glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 /* fix67 radio facts */
 .radFacts{margin:12px 0}
 .rfTop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
@@ -2469,7 +2475,7 @@ body.noanim .mcoastG{display:none}
 
   <footer>
     <div data-i="footer"></div>
-    <div class="dim" style="margin-top:8px">App-Version 21.12. 09:17</div>
+    <div class="dim" style="margin-top:8px">App-Version 21.12. 09:25</div>
     <div class="sig"><span>🌴</span><span data-i="madeBy"></span><b>Flovo</b></div>
   </footer>
 </main>
@@ -3908,7 +3914,8 @@ function renderEdBento(){$('#edBento').innerHTML=BENTO.map(b=>`<div class="b ${b
 
 const PANO={home:[.94,'Ocean Beach · Keys'],news:[.75,'Downtown · Vice City'],map:[.47,'Ambrosia'],crew:[.67,'Little Haiti · Little Cuba'],garage:[.87,'Ocean Beach'],arsenal:[.31,'Port Gellhorn'],missions:[.59,'Grassrivers'],tips:[.08,'Mount Kalaga'],secrets:[.59,'Grassrivers'],radio:[.87,'Ocean Beach'],acts:[.55,'Grassrivers · Keys'],me:[.8,'Vice City'],gallery:[.8,'Vice City'],editions:[.97,'Leonida Keys']};
 let panoT;
-function panTo(v){const el=$('#pano');if(!el)return;const [f,lb]=PANO[v]||PANO.home;const Wp=el.offsetWidth,vw=innerWidth;let tx=vw/2-f*Wp;tx=Math.max(Math.min(tx,0),vw-Wp);el.style.transform=`translateX(${tx}px)`;const fw=el.querySelector('.pFarWrap');if(fw)fw.style.transform=`translateX(${(-tx*.45).toFixed(1)}px)`;
+let panoW=0;addEventListener('resize',()=>{panoW=0});
+function panTo(v){const el=$('#pano');if(!el)return;const [f,lb]=PANO[v]||PANO.home;if(!panoW)panoW=el.offsetWidth;const Wp=panoW,vw=innerWidth;let tx=vw/2-f*Wp;tx=Math.max(Math.min(tx,0),vw-Wp);el.style.transform=`translateX(${tx}px)`;const fw=el.querySelector('.pFarWrap');if(fw)fw.style.transform=`translateX(${(-tx*.45).toFixed(1)}px)`;
  const tg=$('#panoTag');if(v==='home'){tg.classList.remove('on');return}tg.textContent='📍 '+lb;tg.classList.add('on');clearTimeout(panoT);panoT=setTimeout(()=>tg.classList.remove('on'),2600)}
 addEventListener('resize',()=>panTo((location.hash||'#home').slice(1)));
 const CFP=f=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=960';
