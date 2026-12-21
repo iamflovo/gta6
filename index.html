@@ -1829,16 +1829,32 @@ body.noanim .mcoastG{display:none}
 #cmpOv.on{display:flex}
 .cmpbox{position:relative;width:min(900px,100%);max-height:92vh;overflow:auto;background:#140a24;border:1px solid rgba(255,61,191,.5);border-radius:16px;padding:14px;color:#fff;box-shadow:0 0 40px rgba(255,61,191,.35)}
 .cmpx{position:absolute;top:8px;right:10px;background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
-.cmpti{font-weight:800;font-size:17px;margin-bottom:8px}
+.cmpti{font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:.01em;margin-bottom:10px}
 .cmpt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.cmpt button{font:inherit;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid #555;background:none;color:#ddd}.cmpt button.on{border-color:var(--cyan);color:var(--cyan)}
 .cmpg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cmpc{background:rgba(255,255,255,.05);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:5px;min-width:0}
 .cmpc img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;background:#000}
-.cmph{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}.cmpn{font-weight:700;font-size:13.5px;line-height:1.25}
+.cmph{font-family:"Barlow Condensed",sans-serif;font-size:14px;font-weight:700;opacity:.75}.cmpn{font-weight:700;font-size:13.5px;line-height:1.25}
 .cmpe{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;opacity:.6;border:1px dashed #555;border-radius:8px;padding:6px}
 .cmps{font-size:10.5px;opacity:.75}.cmps a{color:inherit}
 .cmpl{font-size:12px;color:var(--cyan);text-decoration:none}
 .cmpnote{font-size:10.5px;opacity:.6;margin-top:10px;line-height:1.35}
+.stGridW{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:8px}
+.stCard{position:relative;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px}
+.stH{font-family:"Barlow Condensed",sans-serif;font-size:16px;font-weight:700;opacity:.85}
+.lxBig{font-family:Anton,Impact,sans-serif;font-size:30px;line-height:1.1;letter-spacing:.01em;margin:4px 0 8px;background:linear-gradient(90deg,var(--hot),var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent}.lxBig small{font-family:"Barlow Condensed",sans-serif;font-size:14px;font-weight:500;color:rgba(255,255,255,.6);-webkit-text-fill-color:rgba(255,255,255,.6);margin-left:6px;letter-spacing:0}
+.stSvg{width:100%;height:auto;display:block;overflow:visible}
+.stGrid{stroke:rgba(255,255,255,.08);stroke-width:1}.stAx{fill:rgba(255,255,255,.55);font-size:9.5px;font-variant-numeric:tabular-nums}
+.stBar{fill:var(--hot)}g.on .stBar{fill:var(--sun)}
+.stLine{fill:none;stroke:var(--cyan);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.stDot{fill:var(--cyan);stroke:#140a24;stroke-width:2}g.on .stDot{fill:var(--sun)}
+.stTip{position:absolute;display:none;transform:translate(-50%,-100%);pointer-events:none;background:#0b0616;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:5px 9px;font-size:12px;line-height:1.35;white-space:nowrap;z-index:5;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.stEmpty{font-size:12.5px;opacity:.6;padding:18px 6px;text-align:center;border:1px dashed rgba(255,255,255,.15);border-radius:10px}
+.stTbl{margin-top:6px;font-size:12px}.stTbl summary{cursor:pointer;opacity:.6}.stTbl table{width:100%;border-collapse:collapse;margin-top:4px;font-variant-numeric:tabular-nums}.stTbl td{padding:2px 4px;border-bottom:1px solid rgba(255,255,255,.06)}.stTbl td:not(:first-child){text-align:right}
+.lxRows{display:flex;flex-direction:column;gap:7px}.lxRow{display:grid;grid-template-columns:minmax(0,8.5em) 1fr auto;gap:8px;align-items:center;font-size:12.5px;cursor:default}
+.lxRow .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lxRow .v{opacity:.7;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.lxRow .tr{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}.lxRow .tr i{display:block;height:100%;border-radius:4px;background:var(--hot)}.lxRow.on .tr i{background:var(--sun)}
+.extBan{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9000;background:#140a24;border:1px solid var(--cyan);border-radius:12px;padding:10px 34px 10px 12px;font-size:12.5px;line-height:1.4;box-shadow:0 8px 30px rgba(0,0,0,.6)}.extBan a{color:var(--cyan)}.extBan button{position:absolute;top:6px;right:8px;background:none;border:0;color:#fff;font-size:16px}
 /* fix67 radio facts */
 .radFacts{margin:12px 0}
 .rfTop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
@@ -2370,6 +2386,7 @@ body.noanim .mcoastG{display:none}
   <!-- MY LEONIDA -->
   <section class="view" id="v-me">
     <div id="meTop"></div>
+    <div class="card meSec" id="meStats"></div>
     <div class="card meSec" id="trophBox"></div>
     <div class="card meSec" id="meShare"></div>
     <div class="card meSec" id="meCards"></div>
@@ -4753,7 +4770,7 @@ function openCmp(n,gun){const reals=realOf(n,gun).split(' · ').filter(Boolean);
  const sel=reals.length>1?`<div class="cmpt">${reals.map((r,i)=>`<button data-ri="${i}" class="${i?'':'on'}">${esc(r)}</button>`).join('')}</div>`:'';
  ov.innerHTML=`<div class="cmpbox"><button class="cmpx">✕</button><div class="cmpti">⚖️ ${T(L('GTA vs. Original','GTA vs. original'))}</div>${sel}<div class="cmpg">${left}<div class="cmpc" id="cmpR"></div></div><div class="cmpnote">${T(L('Das Vorbild ist eine Fan-Einschätzung – Rockstar nennt keine echten Marken. Bild rechts live von Wikipedia/Wikimedia Commons (freie Lizenz, Urheber siehe Link).','The inspiration is fan consensus – Rockstar names no real brands. Right image loaded live from Wikipedia/Wikimedia Commons (free licence, author via link).'))}</div></div>`;
  ov.classList.add('on');
- const showR=async i=>{const r=reals[i],R=$('#cmpR');R.innerHTML=`<div class="cmph">🌎 Original</div><div class="cmpn">${esc(r)}</div><div class="cmpe">${T(L('Lade Wikipedia …','Loading Wikipedia …'))}</div>`;const w=await wpInfo(r);if(!R.isConnected)return;R.innerHTML=`<div class="cmph">🌎 Original</div><div class="cmpn">${esc(r)}</div>${w&&w.img?`<img src="${w.img}" alt="" loading="lazy"><div class="cmps">${T(L('Quelle','Source'))}: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(w.file||'')}" target="_blank" rel="noopener">Wikimedia Commons ↗</a></div>`:`<div class="cmpe">${T(L('Kein freies Bild gefunden','No free image found'))}</div>`}<a class="cmpl" href="${w&&w.url||wpLink(r)}" target="_blank" rel="noopener">📖 ${esc(w&&w.title||r)} · Wikipedia ↗</a><a class="cmpl" href="${gImg(r)}" target="_blank" rel="noopener">🔎 ${T(L('Bilder im Web','Images on the web'))} ↗</a>`};
+ const showR=async i=>{const r=reals[i],R=$('#cmpR');R.innerHTML=`<div class="cmph">🌎 Original</div><div class="cmpn">${esc(r)}</div><div class="cmpe">${T(L('Lade Wikipedia …','Loading Wikipedia …'))}</div>`;const w=await wpInfo(r);if(!R.isConnected)return;R.innerHTML=`<div class="cmph">🌎 Original</div><div class="cmpn">${esc(r)}</div>${w&&w.img?`<img src="${w.img}" alt="" loading="lazy"><div class="cmps">${T(L('Quelle','Source'))}: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(w.file||'')}" target="_blank" rel="noopener">Wikimedia Commons ↗</a></div>`:`<div class="cmpe">${EXTBLK?T(L('Bild hier blockiert – in der Web-App öffnen','Image blocked here – open the web app')):T(L('Kein freies Bild gefunden','No free image found'))}</div>`}<a class="cmpl" href="${w&&w.url||wpLink(r)}" target="_blank" rel="noopener">📖 ${esc(w&&w.title||r)} · Wikipedia ↗</a><a class="cmpl" href="${gImg(r)}" target="_blank" rel="noopener">🔎 ${T(L('Bilder im Web','Images on the web'))} ↗</a>`};
  ov.querySelectorAll('[data-ri]').forEach(b=>b.onclick=()=>{ov.querySelectorAll('[data-ri]').forEach(x=>x.classList.toggle('on',x===b));showR(+b.dataset.ri)});
  if(reals.length)showR(0)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cmp]');if(!b)return;e.preventDefault();e.stopPropagation();openCmp(b.dataset.cmp,!!b.dataset.gun)},true);
@@ -5977,7 +5994,35 @@ function renderMoney(){setTimeout(()=>{try{renderHud()}catch(e){}},0);const b=$(
  b.querySelectorAll('[data-gd]').forEach(x=>x.onclick=()=>{const M2=store.get('money',{log:[],goals:[]});M2.goals=M2.goals.filter(g=>g.id!==x.dataset.gd);store.set('money',M2);renderMoney()});
  b.querySelectorAll('[data-ld]').forEach(x=>x.onclick=()=>{const M2=store.get('money',{log:[],goals:[]});M2.log=M2.log.filter(e=>String(e.ts)!==x.dataset.ld);store.set('money',M2);renderMoney()})}
 /* --- "Mein Leonida" page --- */
-function renderMe(){setTimeout(()=>{try{renderTroph()}catch(e){console.warn(e)}},0);const top=$('#meTop');if(!top)return;
+
+
+/* fix78 external-image block hint (Claude viewer) */
+let EXTBLK=false;
+document.addEventListener('securitypolicyviolation',e=>{if(EXTBLK||!/^https?:/.test(e.blockedURI||''))return;EXTBLK=true;if(/github\.io$|localhost/.test(location.hostname))return;try{if(sessionStorage.getItem('extblk'))return;sessionStorage.setItem('extblk',1)}catch(x){}
+ const b=document.createElement('div');b.className='extBan';b.innerHTML=`🖼️ ${T(L('Hier in Claude werden Bilder von außen (Rockstar, Wikipedia) blockiert. Alle Bilder siehst du in der Web-App:','Claude blocks outside images here (Rockstar, Wikipedia). See all images in the web app:'))} <a href="https://iamflovo.github.io/gta6/" target="_blank" rel="noopener">iamflovo.github.io/gta6 ↗</a><button aria-label="close">✕</button>`;b.querySelector('button').onclick=()=>b.remove();document.body.appendChild(b)});
+/* fix78 stats (dataviz) */
+function stTip(box){let tp=box.querySelector('.stTip');if(!tp){tp=document.createElement('div');tp.className='stTip';box.appendChild(tp)}return tp}
+function stBind(box){const tp=stTip(box);box.querySelectorAll('[data-tt]').forEach(h=>{const sh=e=>{tp.innerHTML=h.dataset.tt;tp.style.display='block';const r=box.getBoundingClientRect(),hr=h.getBoundingClientRect();let x=hr.left+hr.width/2-r.left;x=Math.max(60,Math.min(r.width-60,x));tp.style.left=x+'px';tp.style.top=(hr.top-r.top-8)+'px';box.querySelectorAll('.on').forEach(o=>o.classList.remove('on'));h.classList.add('on')};h.addEventListener('pointerenter',sh);h.addEventListener('click',sh)});box.addEventListener('pointerleave',()=>{tp.style.display='none';box.querySelectorAll('.on').forEach(o=>o.classList.remove('on'))})}
+const stNum=(v,d)=>Number(v).toLocaleString(LANG==='de'?'de-DE':'en-US',{maximumFractionDigits:d||0});
+function stPlay(){const P=plGet();const days=[];for(let i=13;i>=0;i--){const d=new Date(Date.now()-i*864e5).toISOString().slice(0,10);let ms=P.days[d]||0;if(P.run&&new Date(P.run).toISOString().slice(0,10)===d)ms+=Date.now()-P.run;days.push([d,ms/36e5])}
+ const mx=Math.max(1,...days.map(d=>d[1]));const top=Math.ceil(mx);const W=320,H=130,pl=26,pb=18,bw=(W-pl)/14;const y=v=>H-pb-(v/top)*(H-pb-8);
+ const sum=days.reduce((a,d)=>a+d[1],0);const wd=d=>new Date(d+'T12:00').toLocaleDateString(LANG==='de'?'de-DE':'en-US',{weekday:'short',day:'numeric',month:'numeric'});
+ const svg=`<svg viewBox="0 0 ${W} ${H}" class="stSvg" role="img" aria-label="${T(L('Spielzeit pro Tag, letzte 14 Tage','Playtime per day, last 14 days'))}">
+ ${[0,top/2,top].map(v=>`<line x1="${pl}" x2="${W}" y1="${y(v)}" y2="${y(v)}" class="stGrid"/><text x="${pl-5}" y="${y(v)+3.5}" class="stAx" text-anchor="end">${stNum(v,1)}h</text>`).join('')}
+ ${days.map((d,i)=>{const x=pl+i*bw,h=Math.max(0,H-pb-y(d[1]));return `<g data-tt="<b>${wd(d[0])}</b><br>${stNum(d[1],1)} h">${h>0?`<path class="stBar" d="M${x+3},${H-pb} v${-Math.max(0,h-4)} q0,-4 4,-4 h${bw-14} q4,0 4,4 v${Math.max(0,h-4)} z"/>`:''}<rect x="${x}" y="0" width="${bw}" height="${H}" fill="transparent"/>${i%2===1?`<text x="${x+bw/2}" y="${H-4}" class="stAx" text-anchor="middle">${d[0].slice(8)}.</text>`:''}</g>`}).join('')}</svg>`;
+ return `<div class="stCard"><div class="stH">⏱️ ${T(L('Spielzeit · letzte 14 Tage','Playtime · last 14 days'))}</div><div class="lxBig">${stNum(sum,1)} h <small>${T(L('in 14 Tagen','in 14 days'))}</small></div>${sum>0?`<div class="stPlot">${svg}</div>`:`<div class="stEmpty">${T(L('Noch keine Spielzeit erfasst – starte unter Home eine Session oder trag Stunden nach.','No playtime yet – start a session on Home or add hours.'))}</div>`}
+ <details class="stTbl"><summary>${T(L('Als Tabelle','As table'))}</summary><table>${days.map(d=>`<tr><td>${wd(d[0])}</td><td>${stNum(d[1],1)} h</td></tr>`).join('')}</table></details></div>`}
+function stMoney(){const M=store.get('money',{log:[]});const lg=(M.log||[]).filter(e=>e&&e.ts).sort((a,b)=>a.ts-b.ts);if(lg.length<2)return `<div class="stCard"><div class="stH">💵 ${T(L('Kontostand-Verlauf','Balance over time'))}</div><div class="stEmpty">${T(L('Ab zwei Einträgen im Geld-Planer siehst du hier deinen Verlauf.','Add two entries in the money planner to see your trend here.'))}</div></div>`;
+ let b=0;const pts=lg.map(e=>[e.ts,b+=(+e.amt||0)]);const W=320,H=130,pl=40,pb=18;const t0=pts[0][0],t1=pts[pts.length-1][0]||t0+1;const lo=Math.min(0,...pts.map(p=>p[1])),hi=Math.max(1,...pts.map(p=>p[1]));
+ const X=t=>pl+(t-t0)/Math.max(1,t1-t0)*(W-pl-6),Y=v=>H-pb-(v-lo)/(hi-lo)*(H-pb-10);const fm=v=>(Math.abs(v)>=1e6?stNum(v/1e6,1)+' Mio':Math.abs(v)>=1e3?stNum(v/1e3,0)+'k':stNum(v))+' $';
+ const d=pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');const dt=t=>new Date(t).toLocaleDateString(LANG==='de'?'de-DE':'en-US',{day:'numeric',month:'short'});
+ const svg=`<svg viewBox="0 0 ${W} ${H}" class="stSvg" role="img" aria-label="${T(L('Kontostand über die Zeit','Balance over time'))}">${[lo,(lo+hi)/2,hi].map(v=>`<line x1="${pl}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" class="stGrid"/><text x="${pl-5}" y="${Y(v)+3.5}" class="stAx" text-anchor="end">${fm(v)}</text>`).join('')}<path d="${d}" class="stLine"/>${pts.map((p,i)=>`<g data-tt="<b>${dt(p[0])}</b><br>${T(L('Stand','Balance'))}: ${fm(p[1])}<br><span class='dim'>${lg[i].amt>0?'+':''}${fm(lg[i].amt)}</span>"><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" class="stDot"/><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="12" fill="transparent"/></g>`).join('')}<text x="${pl}" y="${H-4}" class="stAx">${dt(t0)}</text><text x="${W-6}" y="${H-4}" class="stAx" text-anchor="end">${dt(t1)}</text></svg>`;
+ return `<div class="stCard"><div class="stH">💵 ${T(L('Kontostand-Verlauf','Balance over time'))}</div><div class="lxBig">${fm(b)} <small>${lg.length} ${T(L('Buchungen','entries'))}</small></div><div class="stPlot">${svg}</div><details class="stTbl"><summary>${T(L('Als Tabelle','As table'))}</summary><table>${pts.map((p,i)=>`<tr><td>${dt(p[0])}</td><td>${lg[i].amt>0?'+':''}${fm(lg[i].amt)}</td><td>${fm(p[1])}</td></tr>`).join('')}</table></details></div>`}
+function stGarage(){const ks=Object.keys(CATS);const rows=ks.map(k=>{const all=CARS.filter(c=>c[2]===k);return [k,all.filter(c=>done['car:'+c[0]]).length,all.length]}).filter(r=>r[2]);const tot=rows.reduce((a,r)=>a+r[1],0);
+ return `<div class="stCard"><div class="stH">🏎️ ${T(L('Garage nach Klasse','Garage by class'))}</div><div class="lxBig">${tot} <small>${T(L('von','of'))} ${CARS.length} ${T(L('gefahren','driven'))}</small></div><div class="lxRows">${rows.map(r=>`<div class="lxRow" data-tt="<b>${T(CATS[r[0]])}</b><br>${r[1]} ${T(L('von','of'))} ${r[2]} · ${Math.round(r[1]/r[2]*100)} %"><span class="l">${T(CATS[r[0]])}</span><span class="tr"><i style="width:${r[1]/r[2]*100}%"></i></span><span class="v">${r[1]}/${r[2]}</span></div>`).join('')}</div></div>`}
+function renderStats(){const box=$('#meStats');if(!box)return;box.innerHTML=`<h3>📊 ${T(L('Statistik','Stats'))}</h3><p class="dim">${T(L('Deine Zahlen auf einen Blick – tipp auf Balken oder Punkte für Details.','Your numbers at a glance – tap bars or dots for details.'))}</p><div class="stGridW">${stPlay()}${stMoney()}${stGarage()}</div>`;box.querySelectorAll('.stCard').forEach(stBind)}
+
+function renderMe(){setTimeout(()=>{try{renderStats()}catch(e){console.warn(e)}},0);setTimeout(()=>{try{renderTroph()}catch(e){console.warn(e)}},0);const top=$('#meTop');if(!top)return;
  top.innerHTML=`<h2 class="sec">${T(L('Mein Leonida','My Leonida'))}</h2><p class="lead">${T(L('Dein persönlicher Bereich: Daten mit Kollegen teilen, Story-Bilder bauen, Spieltagebuch und Geld-Planer. Alles bleibt auf deinem Gerät.','Your personal space: share data with friends, build story images, play diary and money planner. Everything stays on your device.'))}</p>
  <div class="chips meNav">${[['meShare','share-2',L('Teilen','Share')],['meCards','image-down',L('Story-Bilder','Story images')],['meDiary','notebook-pen',L('Tagebuch','Diary')],['meMoney','wallet',L('Geld','Money')]].map(([id,ic,l])=>`<span class="chip" data-go="${id}">${icn(ic)} ${T(l)}</span>`).join('')}</div>`;
  top.querySelectorAll('[data-go]').forEach(c=>c.onclick=()=>document.getElementById(c.dataset.go).scrollIntoView({behavior:'smooth',block:'start'}));
